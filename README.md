@@ -1,49 +1,40 @@
-# Lab 1: Grade Evaluator & Archiver
+# Lab 1: Grade Evaluator & File Organizer
 
-Calculates a student's final academic standing from `grades.csv`, then archives
-and resets that CSV using a companion Bash script.
+This project includes a Python program that processes student grades and a Bash script that stores previous grade files before preparing a new one.
 
-## Files
+## Project Files
 
-- `grade-evaluator.py` — reads `grades.csv`, validates it, calculates the GPA,
-  and determines Pass/Fail status and resubmission eligibility.
-- `organizer.sh` — archives the current `grades.csv` with a timestamp, resets
-  the workspace with a fresh empty `grades.csv`, and logs the action.
-- `grades.csv` — sample grade data.
+- `grade-evaluator.py` – Reads a CSV file, checks the data, calculates the final grade and GPA, and determines whether the student passes or fails.
+- `organizer.sh` – Saves the current `grades.csv` in an archive folder, creates a new empty grade file, and records the operation in a log file.
+- `grades.csv` – Example input file containing student assessment records.
 
 ## Requirements
 
 - Python 3
-- Bash (Linux/macOS or WSL/Git Bash on Windows)
+- Bash shell (Linux, macOS, WSL, or Git Bash)
 
-## Running `grade-evaluator.py`
+## Running the Python Program
 
 ```bash
 python3 grade-evaluator.py
 ```
 
-You'll be prompted for a filename:
+When the program starts, enter the name of the CSV file:
 
+```text
+Enter the CSV filename: grades.csv
 ```
-Enter the name of the CSV file to process (e.g., grades.csv): grades.csv
-```
 
-The script will:
+The program will:
 
-1. Validate that every score is between 0–100.
-2. Validate that weights total 100, with exactly 60 in the `Formative`
-   group and 40 in the `Summative` group.
-3. Calculate the total weighted grade and GPA (`GPA = (Total Grade / 100) * 5.0`).
-4. Print PASSED or FAILED (requires ≥ 50% in **both** the Formative and
-   Summative categories).
-5. If FAILED, list the failed Formative assignment(s) with the highest
-   weight as eligible for resubmission (ties are all listed).
+- Check that scores are valid (0–100).
+- Verify that assessment weights are correct.
+- Compute the overall weighted score and GPA.
+- Display whether the student **PASSED** or **FAILED**.
+- Recommend the highest-weight failed formative assessment(s) for resubmission if necessary.
+- Skip invalid or incomplete records without stopping the program.
 
-Rows with missing or invalid data are skipped with a warning rather than
-crashing the program; a missing file or an empty CSV is also handled
-gracefully.
-
-### `grades.csv` format
+## CSV Layout
 
 ```csv
 assignment,group,score,weight
@@ -51,22 +42,25 @@ Quiz,Formative,85,20
 Midterm Project,Summative,70,20
 ```
 
-## Running `organizer.sh`
+## Running the Bash Script
+
+Make the script executable the first time:
 
 ```bash
-chmod +x organizer.sh   # first time only
+chmod +x organizer.sh
+```
+
+Run the script:
+
+```bash
 ./organizer.sh
 ```
 
-Each run:
+The script will:
 
-1. Creates an `archive/` directory if it doesn't already exist.
-2. Renames the current `grades.csv` to `grades_<YYYYMMDD-HHMMSS>.csv` and
-   moves it into `archive/`.
-3. Creates a fresh, empty `grades.csv` in the current directory.
-4. Appends a line to `organizer.log` recording the timestamp, the original
-   filename, and the new archived filename (log entries accumulate across
-   runs).
+- Create an `archive/` directory if it doesn't already exist.
+- Move the current `grades.csv` into the archive using a timestamped filename.
+- Generate a new empty `grades.csv`.
+- Add a record of the operation to `organizer.log`.
 
-Run it whenever you want to snapshot the current grade sheet before
-loading in a new batch of grades.
+Use the organizer script whenever you want to back up the current grade file before working with a new set of grades.
